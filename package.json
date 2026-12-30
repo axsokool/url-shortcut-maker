@@ -1,6 +1,6 @@
 {
   "name": "url-shortcut-maker",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "Create Windows .url shortcuts, or download MP3/MP4 from a URL",
   "main": "create-url-shortcut.js",
   "scripts": {
