@@ -3,7 +3,9 @@ const path = require("path");
 const { app, BrowserWindow, ipcMain, clipboard, dialog } = require("electron");
 const { autoUpdater } = require("electron-updater");
 
-let targetFolder = process.argv[2] || path.join(require("os").homedir(), "Desktop");
+// Packaged: argv = [exe, folder?]. Dev (electron .): argv = [electron, app, folder?].
+const cliArgs = process.argv.slice(app.isPackaged ? 1 : 2).filter((a) => !a.startsWith("--"));
+let targetFolder = cliArgs[0] || path.join(require("os").homedir(), "Desktop");
 
 function createUrlFile(name, url) {
     const filePath = path.join(targetFolder, `${name}.url`);

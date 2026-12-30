@@ -1,6 +1,6 @@
 {
   "name": "url-shortcut-maker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Create Windows .url shortcuts from a name and URL",
   "main": "create-url-shortcut.js",
   "scripts": {
@@ -31,7 +31,8 @@
     },
     "nsis": {
       "oneClick": true,
-      "perMachine": false
+      "perMachine": false,
+      "include": "installer.nsh"
     },
     "publish": [
       {
