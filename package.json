@@ -37,8 +37,7 @@
       {
         "provider": "github",
         "owner": "axsokool",
-        "repo": "url-shortcut-maker",
-        "releaseType": "release"
+        "repo": "url-shortcut-maker"
       }
     ]
   }
