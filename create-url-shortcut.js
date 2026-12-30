@@ -173,20 +173,20 @@ function createWindow() {
 
     const html = `
         <html>
-        <body style="font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 10px; margin: 0; overflow: hidden;">
-            <h3 style="margin: 5px 0;">Create URL Shortcut</h3>
-            <input id="name" placeholder="Name (optional for downloads)" style="width: 90%; margin: 3px 0;" />
+        <body style="font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 10px; margin: 0; overflow: hidden; background: #0a0f0a; color: #d7ffd7;">
+            <h3 style="margin: 5px 0; color: #3dff6e;">Create URL Shortcut</h3>
+            <input id="name" placeholder="Name (optional for downloads)" style="width: 90%; margin: 3px 0; background: #122112; color: #eaffea; border: 1px solid #2e7d32; border-radius: 4px; padding: 4px;" />
             <div style="display: flex; align-items: center; width: 90%; margin: 3px 0;">
-                <input id="url" placeholder="URL (https://...)" style="flex: 1; margin-right: 5px;" />
-                <button id="pasteBtn" style="padding: 3px 8px;">Paste</button>
+                <input id="url" placeholder="URL (https://...)" style="flex: 1; margin-right: 5px; background: #122112; color: #eaffea; border: 1px solid #2e7d32; border-radius: 4px; padding: 4px;" />
+                <button id="pasteBtn" style="padding: 3px 8px; background: #14532d; color: #d7ffd7; border: 1px solid #3dff6e; border-radius: 4px; cursor: pointer;">Paste</button>
             </div>
             <div style="display: flex; gap: 6px; margin-top: 6px;">
-                <button id="createBtn" style="padding: 5px 10px;">Create Shortcut</button>
-                <button id="mp3Btn" style="padding: 5px 10px;">Download MP3</button>
-                <button id="mp4Btn" style="padding: 5px 10px;">Download MP4</button>
+                <button id="createBtn" style="padding: 5px 10px; background: #14532d; color: #d7ffd7; border: 1px solid #3dff6e; border-radius: 4px; cursor: pointer;">Create Shortcut</button>
+                <button id="mp3Btn" style="padding: 5px 10px; background: #14532d; color: #d7ffd7; border: 1px solid #3dff6e; border-radius: 4px; cursor: pointer;">Download MP3</button>
+                <button id="mp4Btn" style="padding: 5px 10px; background: #14532d; color: #d7ffd7; border: 1px solid #3dff6e; border-radius: 4px; cursor: pointer;">Download MP4</button>
             </div>
-            <div id="folder" style="margin-top: 8px; font-size: 11px; color: #666; text-align: center; width: 92%;"></div>
-            <div id="status" style="margin-top: 8px; font-size: 12px; color: #444; text-align: center; width: 92%;"></div>
+            <div id="folder" style="margin-top: 8px; font-size: 11px; color: #7fae7f; text-align: center; width: 92%;"></div>
+            <div id="status" style="margin-top: 8px; font-size: 12px; color: #a8d8a8; text-align: center; width: 92%;"></div>
             <script>
                 const { ipcRenderer } = require('electron');
                 const nameEl = document.getElementById('name');
