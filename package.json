@@ -5,8 +5,8 @@
   "main": "create-url-shortcut.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win",
-    "release": "electron-builder --win --publish always"
+    "dist": "node make-icon.js && electron-builder --win",
+    "release": "node make-icon.js && electron-builder --win --publish always"
   },
   "keywords": [],
   "author": "axsokool",
