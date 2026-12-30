@@ -1,0 +1,12 @@
+{
+  "name": "urlcontextmenu",
+  "version": "1.0.0",
+  "description": "",
+  "main": "create-url-shortcut.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
