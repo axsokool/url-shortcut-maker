@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
-const { app, BrowserWindow, ipcMain, clipboard } = require("electron");
+const { app, BrowserWindow, ipcMain, clipboard, dialog } = require("electron");
+const { autoUpdater } = require("electron-updater");
 
 let targetFolder = process.argv[2] || path.join(require("os").homedir(), "Desktop");
 
@@ -68,7 +69,46 @@ function createWindow() {
     );
 }
 
-app.whenReady().then(createWindow);
+
+// --- Auto-update -----------------------------------------------------------
+// On launch (packaged builds only), check GitHub Releases for a newer
+// version. If one exists it downloads in the background; once ready, offer
+// to restart now or install automatically on next quit.
+function checkForUpdates() {
+    if (!app.isPackaged) return; // dev runs have no update feed
+
+    autoUpdater.autoDownload = true;
+    autoUpdater.autoInstallOnAppQuit = true;
+
+    autoUpdater.on("update-downloaded", (info) => {
+        dialog.showMessageBox({
+            type: "info",
+            buttons: ["Restart now", "Later"],
+            defaultId: 0,
+            cancelId: 1,
+            title: "Update ready",
+            message: `Version ${info.version} has been downloaded.`,
+            detail: "Restart now to install it, or it will install automatically next time you close the app."
+        }).then(({ response }) => {
+            if (response === 0) autoUpdater.quitAndInstall();
+        });
+    });
+
+    // Never let an update problem (offline, no releases yet, etc.)
+    // stop the app from opening.
+    autoUpdater.on("error", (err) => {
+        console.error("Auto-update check failed:", err == null ? "unknown" : err.message);
+    });
+
+    autoUpdater.checkForUpdates().catch((err) => {
+        console.error("Auto-update check failed:", err.message);
+    });
+}
+
+app.whenReady().then(() => {
+    createWindow();
+    checkForUpdates();
+});
 
 ipcMain.on("create-shortcut", (event, { name, url }) => {
     if (name && url) {

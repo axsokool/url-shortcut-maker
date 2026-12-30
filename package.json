@@ -1,12 +1,44 @@
 {
-  "name": "urlcontextmenu",
+  "name": "url-shortcut-maker",
   "version": "1.0.0",
-  "description": "",
+  "description": "Create Windows .url shortcuts from a name and URL",
   "main": "create-url-shortcut.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "release": "electron-builder --win --publish always"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC"
+  "author": "axsokool",
+  "license": "ISC",
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.axsokool.url-shortcut-maker",
+    "productName": "URL Shortcut Maker",
+    "files": [
+      "create-url-shortcut.js",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "Shortcut.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "axsokool",
+        "repo": "url-shortcut-maker"
+      }
+    ]
+  }
 }
