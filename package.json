@@ -1,6 +1,6 @@
 {
   "name": "url-shortcut-maker",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Create Windows .url shortcuts, or download MP3/MP4 from a URL",
   "main": "create-url-shortcut.js",
   "scripts": {
@@ -32,7 +32,8 @@
     "nsis": {
       "oneClick": true,
       "perMachine": false,
-      "include": "installer.nsh"
+      "include": "installer.nsh",
+      "artifactName": "URL-Shortcut-Maker-Setup-${version}.${ext}"
     },
     "publish": [
       {
