@@ -4,7 +4,7 @@ Small Electron app that creates a Windows `.url` shortcut from a name and URL.
 Shortcuts are saved to the Desktop, or to a folder passed as an argument
 (e.g. from a right-click context menu entry).
 
-## Install (for Dad)
+## Install
 
 Download the latest `URL Shortcut Maker Setup x.y.z.exe` from the
 [Releases page](https://github.com/axsokool/url-shortcut-maker/releases)
