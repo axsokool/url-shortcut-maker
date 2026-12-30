@@ -147,7 +147,7 @@ function createWindow() {
         resizable: false
     });
 
-    win.loadURL(`data:text/html,
+    const html = `
         <html>
         <body style="font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 10px; margin: 0; overflow: hidden;">
             <h3 style="margin: 5px 0;">Create URL Shortcut</h3>
@@ -191,7 +191,8 @@ function createWindow() {
                 document.addEventListener('keydown', (e) => { if (e.key === 'Enter') createShortcut(); });
             </script>
         </body>
-        </html>`);
+        </html>`;
+    win.loadURL("data:text/html;charset=utf-8," + encodeURIComponent(html));
 }
 
 // --- Auto-update -----------------------------------------------------------
