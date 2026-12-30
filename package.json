@@ -5,7 +5,7 @@
   "main": "create-url-shortcut.js",
   "scripts": {
     "start": "electron .",
-    "dist": "node make-icon.js && electron-builder --win",
+    "dist": "node make-icon.js && electron-builder --win --publish never",
     "release": "node make-icon.js && electron-builder --win --publish always"
   },
   "keywords": [],
